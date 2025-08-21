@@ -98,7 +98,6 @@
   font-weight: 800;
   font-size: 1.35rem;
   border-bottom: 2.5px solid #0e3a2a;
-  text-align: center;
   letter-spacing: 0.5px;
   padding: 18px 0 14px 0;
 }
@@ -111,8 +110,14 @@
   font-weight: 400;
   font-size: 1.02rem;
   border-bottom: 1px solid #b2d8c7;
-  text-align: center;
   padding: 7px 0 7px 0;
+}
+
+.centrado {
+  text-align: center !important;
+}
+.izquierda {
+  text-align: left !important;
 }
 
 .anioHeaderRow td {

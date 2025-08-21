@@ -257,7 +257,7 @@ export default function TablaPage() {
                   }).forEach(anio => {
                     rows.push(
                       <tr key={"header-anio-" + anio} className={styles.anioHeaderRow}>
-                        <td colSpan={7} className={styles.anioHeaderCell + ' ' + styles.anioHeaderCellYear}>
+                        <td colSpan={7} className={styles.anioHeaderCell + ' ' + styles.anioHeaderCellYear + ' ' + styles.centrado}>
                           <span>{anio === 'CINEU' ? 'CINEU' : anio + 'º año'}</span>
                         </td>
                       </tr>
@@ -274,7 +274,7 @@ export default function TablaPage() {
                       Array.from(materiasPorSemestre.keys()).sort((a, b) => a - b).forEach(semestre => {
                         rows.push(
                           <tr key={"header-semestre-" + anio + '-' + semestre} className={styles.semestreHeaderRow}>
-                            <td colSpan={7} className={styles.anioHeaderCell + ' ' + styles.anioHeaderCellSemestre}>
+                            <td colSpan={7} className={styles.anioHeaderCell + ' ' + styles.anioHeaderCellSemestre + ' ' + styles.izquierda}>
                               <span>{semestre + 'º semestre'}</span>
                             </td>
                           </tr>
