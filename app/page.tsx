@@ -1,62 +1,102 @@
 // app/page.tsx
 "use client";
 
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useMateriasStore } from "../lib/materiasStore";
 
 export default function HomePage() {
+  const router = useRouter();
+  const setPlanActivo = useMateriasStore((state) => state.setPlanActivo);
+
+  // Si el usuario ya eligió un plan antes, podrías redirigirlo automáticamente (opcional)
+  // useEffect(() => {
+  //   // ...
+  // }, []);
+
+  const handleElegirPlan = (plan) => {
+    setPlanActivo(plan);
+    router.push("/tabla");
+  };
+
   return (
     <>
       <main style={{
-      minHeight: '80vh',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-  background: 'linear-gradient(120deg, #e0f7ef 0%, #f4fbf8 100%)',
-      borderRadius: '18px',
-      boxShadow: '0 2px 16px rgba(44,62,80,0.08)',
-      marginTop: '32px',
-      marginBottom: '32px',
-      padding: '2.5rem 1.2rem',
-      maxWidth: 600,
-      marginLeft: 'auto',
-      marginRight: 'auto',
-    }}>
-      <h1 style={{
-        fontSize: '2.5rem',
-        color: '#1e5650',
-        marginBottom: 12,
-        letterSpacing: '-1px',
-        textAlign: 'center',
+        minHeight: '80vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'linear-gradient(120deg, #e0f7ef 0%, #f4fbf8 100%)',
+        borderRadius: '18px',
+        boxShadow: '0 2px 16px rgba(44,62,80,0.08)',
+        marginTop: '32px',
+        marginBottom: '32px',
+        padding: '2.5rem 1.2rem',
+        maxWidth: 600,
+        marginLeft: 'auto',
+        marginRight: 'auto',
       }}>
-        Analitico Biomedica UNC
-      </h1>
-      <p style={{
-        fontSize: '1.2rem',
-        color: '#333',
-        marginBottom: 32,
-        textAlign: 'center',
-        maxWidth: 460,
-      }}>
-        Gestioná tu plan de estudios, visualizá tu progreso y mantené tus materias organizadas de forma simple y visual.
-      </p>
-      <Link href="/tabla" style={{ textDecoration: 'none' }}>
-        <button style={{
-          fontSize: '1.1rem',
-          padding: '14px 38px',
-          background: '#1e5650',
-          color: '#fff',
-          border: 'none',
-          borderRadius: '8px',
-          fontWeight: 700,
-          boxShadow: '0 2px 12px #1e565033',
-          letterSpacing: '0.5px',
-          cursor: 'pointer',
-          transition: 'background 0.2s, box-shadow 0.2s',
+        <h1 style={{
+          fontSize: '2.5rem',
+          color: '#1e5650',
+          marginBottom: 12,
+          letterSpacing: '-1px',
+          textAlign: 'center',
         }}>
-          Iniciar
-        </button>
-      </Link>
+          Analitico Biomedica UNC
+        </h1>
+        <p style={{
+          fontSize: '1.2rem',
+          color: '#333',
+          marginBottom: 32,
+          textAlign: 'center',
+          maxWidth: 460,
+        }}>
+          Gestioná tu plan de estudios, visualizá tu progreso y mantené tus materias organizadas de forma simple y visual.
+        </p>
+        <div style={{ display: 'flex', gap: 24, marginBottom: 24, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <button
+            onClick={() => handleElegirPlan('2025')}
+            style={{
+              fontSize: '1.1rem',
+              padding: '14px 38px',
+              background: '#1e5650',
+              color: '#fff',
+              border: 'none',
+              borderRadius: '8px',
+              fontWeight: 700,
+              boxShadow: '0 2px 12px #1e565033',
+              letterSpacing: '0.5px',
+              cursor: 'pointer',
+              transition: 'background 0.2s, box-shadow 0.2s',
+              minWidth: 160,
+            }}
+          >
+            Plan 2025
+          </button>
+          <button
+            onClick={() => handleElegirPlan('2005')}
+            style={{
+              fontSize: '1.1rem',
+              padding: '14px 38px',
+              background: '#388e3c',
+              color: '#fff',
+              border: 'none',
+              borderRadius: '8px',
+              fontWeight: 700,
+              boxShadow: '0 2px 12px #388e3c33',
+              letterSpacing: '0.5px',
+              cursor: 'pointer',
+              transition: 'background 0.2s, box-shadow 0.2s',
+              minWidth: 160,
+            }}
+          >
+            Plan 2005
+          </button>
+        </div>
       <div style={{ marginTop: 40, color: '#888', fontSize: '0.98rem', textAlign: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
           <span>Hecho por <strong>Ignacio Galoppo</strong></span>

@@ -6,7 +6,7 @@ export interface Materia {
     nota: number;                 // Nota obtenida (0–10)
     correlativas: number[];       // IDs de materias correlativas (solo informativo)
     anio: number | string;        // Año o CINEU
-    semestre: number | string;// Semestre o CINEU
+    semestre: number | string;    // Semestre o CINEU
 }
 export const DatosMaterias: Materia[] = [
 { 

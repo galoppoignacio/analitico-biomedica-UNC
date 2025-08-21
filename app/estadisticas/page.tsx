@@ -1,12 +1,24 @@
 "use client";
 
+
 import Navbar from "../Navbar";
 import styles from "./Estadisticas.module.css";
 import { useMateriasStore } from "../../lib/materiasStore";
 import { FaCheckCircle, FaClipboardList, FaStar, FaChartBar } from "react-icons/fa";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function EstadisticasPage() {
-  const materias = useMateriasStore((state) => state.materias);
+  const router = useRouter();
+  const planActivo = useMateriasStore((state) => state.planActivo);
+  const materias2025 = useMateriasStore((state) => state.materias2025);
+  const materias2005 = useMateriasStore((state) => state.materias2005);
+  useEffect(() => {
+    if (!planActivo) {
+      router.replace("/");
+    }
+  }, [planActivo, router]);
+  const materias = planActivo === '2025' ? materias2025 : materias2005;
   // Ignorar materias del CINEU para los cálculos
   const materiasSinCineu = materias.filter(m => m.anio !== 'CINEU');
   const total = materiasSinCineu.length;
