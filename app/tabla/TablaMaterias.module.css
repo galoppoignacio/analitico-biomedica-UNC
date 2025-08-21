@@ -17,7 +17,8 @@
   align-items: center;
   gap: 18px;
 }
-.exportBtn, .importBtn, .resetBtn {
+/* Exportar PDF botón extra clase para mobile */
+.exportBtn, .importBtn, .resetBtn, .exportPdfBtn {
   padding: 8px 18px;
   background: #1e5650;
   color: white;
@@ -36,6 +37,20 @@
   text-align: center;
   min-width: 110px;
   max-width: 220px;
+}
+
+@media (max-width: 600px) {
+  .exportPdfBtn {
+    width: 100%;
+    max-width: 220px;
+    min-width: 110px;
+    font-size: 0.98rem;
+    padding: 8px 0;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    text-align: center;
+  }
 }
 .exportBtn:hover, .importBtn:hover, .resetBtn:hover {
   background: #24618a;

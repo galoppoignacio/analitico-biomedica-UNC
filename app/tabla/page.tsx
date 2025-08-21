@@ -202,12 +202,12 @@ export default function TablaPage() {
         <h1 className={styles.title}>Analitico</h1>
         {/* Barra superior de controles */}
         <div className={styles.topBar}>
-      <div className={styles.topBarLeft}>
-        <button onClick={handleExport} className={styles.exportBtn}>Exportar JSON</button>
-        <button onClick={handleExportPDF} className={styles.exportBtn} style={{marginLeft: 8}}>Exportar PDF</button>
-        <label className={styles.importBtn}>Importar JSON<input type="file" accept="application/json" onChange={handleImport} />
-        </label>
-      </div>
+          <div className={styles.topBarLeft}>
+            <button onClick={handleExport} className={styles.exportBtn}>Exportar JSON</button>
+            <button onClick={handleExportPDF} className={styles.exportBtn + ' ' + styles.exportPdfBtn}>Exportar PDF</button>
+            <label className={styles.importBtn}>Importar JSON<input type="file" accept="application/json" onChange={handleImport} />
+            </label>
+          </div>
           <div style={{ flex: 1 }} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
             <button className={styles.resetBtn} onClick={handleReset}>
